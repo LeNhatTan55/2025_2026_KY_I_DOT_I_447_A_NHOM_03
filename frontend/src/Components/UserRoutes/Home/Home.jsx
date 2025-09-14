@@ -96,6 +96,8 @@ function Home() {
         speed: 500,
         slidesToShow: 1,
         slidesToScroll: 1,
+        autoplay: true, // Thêm dòng này để tự động chuyển slide
+        autoplaySpeed: 3500, // Thời gian chuyển slide (ms), ví dụ 3.5 giây
     };
 
     const handleShowproduct = (product) => {
@@ -153,18 +155,19 @@ function Home() {
                                                         </div>
                                                         <img src={list.avatar} alt="" />
                                                         <p>{list.description}</p>
-                                                        <span>
-                                                            {Intl.NumberFormat('de-DE', {
-                                                                style: 'currency',
-                                                                currency: 'VND',
-                                                            }).format(list.price)}
-                                                        </span>
                                                         <span className="home-product-items-box-item-discount">
                                                             {Intl.NumberFormat('de-DE', {
                                                                 style: 'currency',
                                                                 currency: 'VND',
                                                             }).format(list.cost)}
                                                         </span>
+                                                        <span>
+                                                            {Intl.NumberFormat('de-DE', {
+                                                                style: 'currency',
+                                                                currency: 'VND',
+                                                            }).format(list.price)}
+                                                        </span>
+                                                        
                                                     </div>
                                                 );
                                             })}

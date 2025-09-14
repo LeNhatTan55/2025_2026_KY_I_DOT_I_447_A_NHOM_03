@@ -353,23 +353,23 @@ function ListProducts() {
                                 <tr key={item._id}>
                                     <td>{item.name}</td>
                                     <td>
-                                        <img src={item.product.avatar} alt="" />
+                                        <img src={item.product?.avatar} alt="" />
                                     </td>
-                                    <td className="listproduct-description">{item.product.description}</td>
+                                    <td className="listproduct-description">{item.product?.description}</td>
                                     <td>
                                         {Intl.NumberFormat('de-DE', {
                                             style: 'currency',
                                             currency: 'VND',
-                                        }).format(item.product.price)}
+                                        }).format(item.product?.price)}
                                     </td>
                                     <td>
                                         {Intl.NumberFormat('de-DE', {
                                             style: 'currency',
                                             currency: 'VND',
-                                        }).format(item.product.cost)}
+                                        }).format(item.product?.cost)}
                                     </td>
-                                    <td>{item.product.weight}</td>
-                                    <td>{item.product.number}</td>
+                                    <td>{item.product?.weight}</td>
+                                    <td>{item.product?.number}</td>
                                     <td>
                                         <button className="btn-edit" onClick={(e) => handleShowEdit(item)}>
                                             Chỉnh sửa

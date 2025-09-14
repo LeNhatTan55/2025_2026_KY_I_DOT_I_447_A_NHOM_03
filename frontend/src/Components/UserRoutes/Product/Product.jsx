@@ -33,9 +33,11 @@ function Product() {
         if (Number(e) < 1) {
             alert('Số lượng sản phẩm đặt phải lớn hơn 1');
             setCount(1);
+            e.preventDefault();
         } else if (Number(e) > currentProduct.number) {
             alert(`Số lượng sản phẩm đặt phải nhỏ hơn ${currentProduct.number}`);
             setCount(currentProduct.number);
+            e.preventDefault();
         }
         setCount(Number(e));
         console.log(count);
@@ -47,11 +49,15 @@ function Product() {
             if (count < 99) {
                 newcount = count + 1;
                 setCount(newcount);
+            } else {
+                alert(`Số lượng sản phẩm đặt phải nhỏ hơn 99`);
             }
-        } else {
+        } else if (value === '-') {
             if (count > 1) {
                 newcount = count - 1;
                 setCount(newcount);
+            } else {
+                alert('Số lượng sản phẩm đặt phải lớn hơn 1');
             }
         }
     };

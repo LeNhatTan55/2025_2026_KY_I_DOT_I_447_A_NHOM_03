@@ -12,6 +12,13 @@ import Payment from '../Components/UserRoutes/Payment/Payment';
 import Order from '../Components/UserRoutes/Order/Order';
 import EditUser from '../Components/UserRoutes/EditUser/EditUser';
 import OrdersNotification from '../Components/UserRoutes/OrdersNotification/OrdersNotification';
+import ListOrders from '../Components/AdminRoutes/ListOrders/ListOrders';
+import About from '../Components/About/About';
+import Products from '../Components/Products/Products';
+import News from '../Components/News/News';
+import Support from '../Components/Support/Support';
+import Recruitment from '../Components/Recruitment/Recruitment';
+import ApplyForm from '../Components/ApplyForm/ApplyForm';
 
 //public route chưa login
 const publicRoutes = [
@@ -20,6 +27,12 @@ const publicRoutes = [
     { path: '/dang-ky', component: Register },
     { path: '/san-pham/thong-tin-chi-tiet', component: Product },
     { path: '/danh-sach-san-pham', component: Search },
+    { path: '/gioi-thieu', component: About },
+    { path: '/san-pham', component: Products },
+    { path: '/tin-tuc', component: News },
+    { path: '/ho-tro', component: Support },
+    { path: '/tuyen-dung', component: Recruitment },
+    { path: '/applyform', component: ApplyForm },
 ];
 
 //private routes đã login
@@ -27,6 +40,7 @@ const privateRoutes = [
     { path: '/admin', component: Admin },
     { path: '/quan-li-nguoi-dung', component: ListUsers },
     { path: '/quan-li-san-pham', component: ListProducts },
+    { path: '/quan-li-don-hang', component: ListOrders },
     { path: '/tai-khoan', component: User },
     { path: '/tai-khoan/tai-khoan-cua-toi', component: EditUser },
     { path: '/tai-khoan/don-hang', component: Order },

@@ -7,6 +7,7 @@ const userSlice = createSlice({
             allUsers: null,
             allProducts: null,
             allOrders: null,
+            allListOrders: null,
             currentProduct: null,
             searchResults: null,
             isFetching: false,
@@ -137,7 +138,7 @@ const userSlice = createSlice({
             state.users.error = false;
         },
 
-        //get all Orders
+        //create Order
         createOrdersStart: (state) => {
             state.users.isFetching = true;
         },
@@ -148,6 +149,49 @@ const userSlice = createSlice({
         createOrdersFailed: (state) => {
             state.users.isFetching = false;
             state.users.error = true;
+        },
+
+        //get all Order
+        getAllOrdersStart: (state) => {
+            state.users.isFetching = true;
+        },
+        getAllOrdersSuccess: (state, action) => {
+            state.users.isFetching = false;
+            state.users.allListOrders = action.payload;
+        },
+        getAllOrdersFailed: (state) => {
+            state.users.isFetching = false;
+            state.users.error = true;
+        },
+
+        //delete order
+        deleteOrderStart: (state) => {
+            state.users.isFetching = true;
+        },
+        deleteOrderSuccess: (state, action) => {
+            state.users.isFetching = false;
+            state.users.allListOrders = action.payload;
+            state.msg = 'Xóa đơn hàng thành công';
+        },
+        deleteOrderFailed: (state, action) => {
+            state.users.isFetching = false;
+            state.users.error = true;
+            state.msg = action.payload;
+        },
+
+        //delete order
+        updateOrderStart: (state) => {
+            state.users.isFetching = true;
+        },
+        updateOrderSuccess: (state, action) => {
+            state.users.isFetching = false;
+            state.users.allListOrders = action.payload;
+            state.msg = 'Cập nhật đơn hàng thành công';
+        },
+        updateOrderFailed: (state, action) => {
+            state.users.isFetching = false;
+            state.users.error = true;
+            state.msg = action.payload;
         },
     },
 });
@@ -192,6 +236,18 @@ export const {
     createOrdersStart,
     createOrdersSuccess,
     createOrdersFailed,
+
+    getAllOrdersStart,
+    getAllOrdersSuccess,
+    getAllOrdersFailed,
+
+    deleteOrderStart,
+    deleteOrderSuccess,
+    deleteOrderFailed,
+
+    updateOrderStart,
+    updateOrderSuccess,
+    updateOrderFailed,
 } = userSlice.actions;
 
 export default userSlice.reducer;

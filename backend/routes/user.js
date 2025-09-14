@@ -39,4 +39,10 @@ route.post('/create-order', userControllers.createNewOrder);
 //get all order
 route.get('/all-orders', userControllers.getAllOders);
 
+//update order
+route.put('/update-order/:id', userControllers.updateOrders);
+
+//delete order
+route.delete('/delete-order/:id', userControllers.deleteOrder);
+
 module.exports = route;

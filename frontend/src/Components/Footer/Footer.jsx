@@ -35,8 +35,8 @@ function Footer() {
             <div className="footer-section">
                 <div className="footer-item">
                     <h3>Giới thiệu</h3>
-                    <Link to="/">Giới Thiệu Về MouseStore Việt Nam</Link>
-                    <Link to="/">Tuyển Dụng</Link>
+                    <Link to="/gioi-thieu">Giới Thiệu Về MouseStore Việt Nam</Link>
+                    <Link to="/tuyen-dung">Tuyển Dụng</Link>
                     <Link to="/">Điều Khoản MouseStore</Link>
                 </div>
                 <div className="footer-item">

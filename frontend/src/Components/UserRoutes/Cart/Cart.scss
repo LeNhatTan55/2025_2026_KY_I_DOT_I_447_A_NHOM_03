@@ -56,13 +56,13 @@
                     td {
                         width: 18%;
                         font-size: 1.4rem;
-                        height: 13rem;
+                        /* CHỈNH SỬA Ở ĐÂY: Giảm chiều cao của hàng */
+                        height: 10rem; 
 
                         img {
                             width: 100%;
-                            background-size: cover;
-                            background-repeat: no-repeat;
-                            background-position: center;
+                            height: 100%; /* Thêm để đảm bảo ảnh co giãn theo ô */
+                            object-fit: contain; /* Thay đổi để ảnh không bị méo */
                         }
 
                         p {
@@ -70,7 +70,8 @@
                             font-size: 1.4rem;
                             padding: 0 1rem;
                             display: -webkit-box;
-                            -webkit-line-clamp: 6;
+                            /* CHỈNH SỬA Ở ĐÂY: Giảm số dòng hiển thị */
+                            -webkit-line-clamp: 4;
                             -webkit-box-orient: vertical;
                             overflow: hidden;
                             text-align: justify;
@@ -100,8 +101,8 @@
                     .quantity {
                         display: flex;
                         justify-content: center;
-                        cursor: no-drop; //không cho nhập
-                        opacity: 0.5; //không cho nhập
+                        /* cursor: no-drop; //không cho nhập */
+                        /* opacity: 0.5; //không cho nhập */
 
                         .plus,
                         .minus {
@@ -121,7 +122,7 @@
                             width: 5rem;
                             outline: none;
                             border: 0.1rem solid var(--text-green);
-                            cursor: no-drop; //không cho nhập
+                            /* cursor: no-drop; //không cho nhập */
                         }
 
                         /* Chrome, Safari, Edge, Opera */

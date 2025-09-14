@@ -117,6 +117,7 @@ const NavBar = () => {
                             <Link to="/dang-ky" className="user-item">
                                 đăng ký
                             </Link>
+                            <p className='thanhchan'>|</p>
                             <Link to="/dang-nhap" className="user-item">
                                 đăng nhập
                             </Link>
@@ -147,27 +148,27 @@ const NavBar = () => {
                 </div>
             </div>
             <ul className="menu">
-                <div className="menu-item" onClick={(e) => handleReload()}>
+                <div className="menu-item" onClick={handleReload}>
                     <FontAwesomeIcon icon={faHome} />
                     trang chủ
                 </div>
-                <Link className="menu-item">
+                <Link className="menu-item" to="/gioi-thieu">
                     <FontAwesomeIcon icon={faArrowAltCircleRight} />
                     giới thiệu
                 </Link>
-                <Link className="menu-item">
+                <Link className="menu-item" to="/san-pham">
                     <FontAwesomeIcon icon={faLaptop} />
                     sản phẩm
                 </Link>
-                <Link className="menu-item">
+                <Link className="menu-item" to="/tin-tuc">
                     <FontAwesomeIcon icon={faBell} />
                     tin tức
                 </Link>
-                <Link className="menu-item">
+                <Link className="menu-item" to="/ho-tro">
                     <FontAwesomeIcon icon={faQuestionCircle} />
                     hỗ trợ 24/7
                 </Link>
-                <Link className="menu-item">
+                <Link className="menu-item" to="/tuyen-dung">
                     <FontAwesomeIcon icon={faPeopleGroup} />
                     tuyển dụng
                 </Link>

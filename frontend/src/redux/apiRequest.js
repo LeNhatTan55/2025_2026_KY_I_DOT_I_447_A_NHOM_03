@@ -30,11 +30,17 @@ import {
     createProductStart,
     createProductSuccess,
     deleteProductFailed,
+    deleteOrderFailed,
+    deleteOrderStart,
+    deleteOrderSuccess,
     deleteProductStart,
     deleteProductSuccess,
     deleteUserFailed,
     deleteUserStart,
     deleteUserSuccess,
+    getAllOrdersFailed,
+    getAllOrdersStart,
+    getAllOrdersSuccess,
     getProductFailed,
     getProductStart,
     getProductSuccess,
@@ -53,6 +59,9 @@ import {
     updateProductFailed,
     updateProductStart,
     updateProductSuccess,
+    updateOrderStart,
+    updateOrderSuccess,
+    updateOrderFailed,
 } from './userSlice';
 
 const proxy = 'http://localhost:8000/v1';
@@ -240,10 +249,18 @@ export const addToCart = async (dispatch, navigate, newProduct, axiosJWT) => {
         const res = await axiosJWT.post(`${proxy}/user/add-to-cart`, newProduct);
 
         dispatch(createCartSuccess(res.data));
-        alert('Thêm sản phẩm vào giỏ hàng thành công');
-        navigate('/gio-hang');
+        // Removed alert on success to avoid notification on quantity update
+        // alert('Thêm sản phẩm vào giỏ hàng thành công');
+        if (navigate) {
+            navigate('/gio-hang');
+        }
     } catch (error) {
         dispatch(createCartFailed());
+        if (error.response && error.response.data) {
+            alert(error.response.data);
+        } else {
+            alert('Thêm sản phẩm vào giỏ hàng thất bại');
+        }
     }
 };
 
@@ -284,5 +301,47 @@ export const createNewOrder = async (dispatch, navigate, newOrders, axiosJWT) =>
         navigate('/tai-khoan/don-hang');
     } catch (error) {
         dispatch(createOrdersFailed());
+    }
+};
+
+//get all orders
+export const getAllOrders = async (dispatch, axiosJWT, accessToken) => {
+    dispatch(getAllOrdersStart());
+    try {
+        const res = await axiosJWT.get(`${proxy}/user/all-orders`, {
+            headers: { token: `Bearer ${accessToken}` },
+        });
+
+        dispatch(getAllOrdersSuccess(res.data));
+    } catch (error) {
+        dispatch(getAllOrdersFailed());
+    }
+};
+
+//delete 643d2c232899340fa945d103
+export const deleteOrder = async (dispatch, id, axiosJWT) => {
+    dispatch(deleteOrderStart());
+    try {
+        const res = await axiosJWT.delete(`${proxy}/user/delete-order/` + id);
+        dispatch(deleteOrderSuccess(res.data));
+        alert('Xóa đơn hàng thành công');
+        window.location.reload();
+    } catch (error) {
+        dispatch(deleteOrderFailed());
+    }
+};
+
+//Update Orders
+export const updateOrder = async (orderId, orders, axiosJWT, dispatch) => {
+    dispatch(updateOrderStart());
+    try {
+        const res = await axiosJWT.put(`http://localhost:8000/v1/user/update-order/` + orderId, {
+            body: orders,
+        });
+        alert('Cập nhật thông tin thành công');
+        dispatch(updateOrderSuccess(res.data));
+        window.location.reload();
+    } catch (error) {
+        updateOrderFailed(error.response.data);
     }
 };

@@ -2,10 +2,11 @@
     width: 100%;
     height: 20rem;
     position: relative;
+    background: #00aaff54;
 
     .row {
         width: 80%;
-        height: 15rem;
+        height: 17rem;
         margin: auto;
         padding: 1.5rem 0 0;
         display: flex;
@@ -16,6 +17,10 @@
             img {
                 width: 60%;
                 cursor: pointer;
+                transition: transform 0.25s cubic-bezier(0.4, 2, 0.6, 1);
+            }
+            img:hover {
+                transform: scale(1.08);
             }
         }
 
@@ -34,6 +39,13 @@
                 outline: none;
                 padding: 2rem 5rem 2rem 2rem;
                 border-radius: 2rem;
+                background: #f8fbff;
+                transition: border 0.2s, box-shadow 0.2s;
+                box-shadow: 0 1px 8px rgba(33, 150, 243, 0.07);
+            }
+            input:focus {
+                border: 0.1rem solid #2196f3;
+                box-shadow: 0 2px 12px rgba(33, 150, 243, 0.12);
             }
 
             .search-icon {
@@ -47,11 +59,13 @@
                     width: 1.8rem;
                     height: 1.8rem;
                     opacity: 0.8;
+                    transition: opacity 0.2s, transform 0.2s;
                 }
 
                 svg:hover {
                     cursor: pointer;
-                    opacity: 0.6;
+                    opacity: 1;
+                    transform: scale(1.15);
                 }
 
                 .search-loading {
@@ -107,6 +121,7 @@
                     overflow: hidden;
                     text-overflow: ellipsis;
                     padding: 0.8rem 2rem;
+                    transition: background 0.18s;
                 }
 
                 .search-wrapper-item:hover {
@@ -120,7 +135,6 @@
             }
 
             input:focus ~ .search-wrapper {
-                //.search-wrapper là anh em liền kề với input
                 display: block;
             }
         }
@@ -135,13 +149,14 @@
                 position: relative;
                 height: 2rem;
                 text-transform: capitalize;
-                font-size: 1.5rem;
+                font-size: 2rem;
                 font-weight: 600;
                 padding: 0 1.2rem;
-                color: var(--text-black-color);
+                color: black;
                 display: flex;
                 justify-content: center;
                 align-items: center;
+                transition: color 0.2s;
 
                 span {
                     text-align: left;
@@ -163,6 +178,8 @@
                     margin-right: 0.6rem;
                     width: 2rem;
                     height: 2rem;
+                    border-radius: 50%;
+                    object-fit: cover;
                 }
 
                 .user-item-box {
@@ -207,16 +224,24 @@
                     font-size: 1.4rem;
                     text-align: left;
                     padding: 0.8rem 0 0.8rem 1rem;
+                    transition: background 0.18s;
                 }
 
                 .user-profile-item:hover {
                     background-color: rgb(0 0 0 / 5%);
                 }
             }
+            .thanhchan{
+                height: 25px;
+                color: black;
+                border-right: black 0.2rem solid;
+            }
 
             .user-item:hover {
                 cursor: pointer;
-                color: var(--background-color);
+                color: white;
+                transform: scale(1.2);
+                margin-left: 5px;
             }
 
             .user-profile:hover {
@@ -251,6 +276,9 @@
             color: var(--text-white-color);
             text-align: center;
             letter-spacing: -0.03rem;
+            background: transparent;
+            border-radius: 0.6rem 0.6rem 0 0;
+            transition: background 0.18s, color 0.18s;
 
             svg {
                 padding-right: 0.4rem;
@@ -258,9 +286,11 @@
             }
         }
 
-        .menu-item:hover {
+        .menu-item:hover,
+        .menu-item.active {
             cursor: pointer;
             background-color: var(--background-hover);
+            color: #fff;
         }
 
         .menu-icon {
@@ -275,13 +305,14 @@
             justify-content: center;
             align-items: center;
             cursor: pointer;
+            background: var(--background-color);
+            transition: box-shadow 0.18s, border 0.18s;
 
             .menu-icon-number {
                 position: absolute;
                 display: flex;
                 width: 2.8rem;
                 height: 2rem;
-                display: flex;
                 justify-content: center;
                 border-radius: 1rem;
                 border: 0.1rem solid var(--text-green);
@@ -289,6 +320,8 @@
                 right: -1rem;
                 background: white;
                 font-size: 1.3rem;
+                color: var(--text-green);
+                align-items: center;
             }
 
             svg {
@@ -352,6 +385,7 @@
                             width: 20%;
                             background-size: cover;
                             padding: 0.6rem;
+                            border-radius: 0.4rem;
                         }
 
                         .description {
@@ -408,6 +442,8 @@
                         font-weight: 600;
                         background: var(--text-green);
                         color: var(--text-white-color);
+                        border-radius: 0.3rem;
+                        transition: opacity 0.18s;
                     }
 
                     a:hover {
@@ -419,6 +455,8 @@
         }
 
         .menu-icon:hover {
+            box-shadow: 0 2px 12px rgba(33, 150, 243, 0.18);
+            border: 0.1rem solid #2196f3;
             .box {
                 display: block;
             }
